@@ -1,9 +1,9 @@
 import { Link } from 'react-router-dom'
 
 const highlights = [
-  { stat: '15+', label: 'Years of Experience' },
-  { stat: '500+', label: 'Events Delivered' },
-  { stat: '50+', label: 'International Clients' },
+  { stat: '3+', label: 'Years of Experience' },
+  { stat: '4', label: 'Projects Delivered' },
+  { stat: '2', label: 'International Clients' },
   { stat: '3', label: 'Core Experts' },
 ]
 
@@ -40,48 +40,76 @@ const services = [
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-ruby-dark via-ruby-mid to-ruby text-white">
-        <div className="absolute inset-0 bg-[url('/branding.png')] bg-center bg-no-repeat opacity-5 bg-contain" />
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-36">
-          <div className="max-w-3xl">
-            <p className="text-ruby/60 font-medium text-sm uppercase tracking-widest mb-4">
-              Addis Ababa, Ethiopia
-            </p>
-            <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-6">
-              Ruby&apos;s Corporate<br />Event Organizer
-            </h1>
-            <p className="text-lg md:text-xl text-white/80 mb-8 leading-relaxed max-w-2xl">
-              Strategic Events, Professional Execution, Global Standards.
-              We specialize in transforming corporate visions into impactful,
-              world-class events across Ethiopia and beyond.
-            </p>
-            <div className="flex flex-wrap gap-4">
+      {/* Hero — Cinematic full-bleed with centered overlay card */}
+      <section className="relative h-screen overflow-hidden">
+
+        {/* Full-bleed background photo */}
+        <img
+          src="/events/event-3.jpeg"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+
+        {/* Deep vignette */}
+        <div className="absolute inset-0 bg-black/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/20" />
+
+        {/* Top bar */}
+        <div className="absolute top-0 left-0 right-0 flex items-center justify-between px-8 md:px-16 py-6 z-10">
+          <img src="/branding.png" alt="Ruby's" className="h-10 w-auto" />
+          <div className="hidden md:flex items-center gap-6 text-white/60 text-sm">
+            {['About', 'Services', 'Experience', 'Team'].map((item) => (
               <Link
-                to="/services"
-                className="bg-white text-ruby-dark font-semibold px-6 py-3 rounded-lg hover:bg-gray-100 transition-colors"
+                key={item}
+                to={`/${item.toLowerCase()}`}
+                className="hover:text-white transition-colors"
               >
-                Our Services
+                {item}
               </Link>
-              <Link
-                to="/contact"
-                className="border-2 border-white text-white font-semibold px-6 py-3 rounded-lg hover:bg-white/10 transition-colors"
-              >
-                Get in Touch
-              </Link>
-            </div>
+            ))}
+            <Link
+              to="/contact"
+              className="ml-4 border border-white/30 text-white px-4 py-1.5 text-xs uppercase tracking-widest hover:bg-white hover:text-dark transition-colors"
+            >
+              Contact
+            </Link>
           </div>
         </div>
-      </section>
 
-      {/* Stats */}
-      <section className="bg-white py-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        {/* Centered content */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-4 z-10">
+          <p className="text-ruby text-xs font-semibold uppercase tracking-[0.3em] mb-6">
+            Addis Ababa, Ethiopia
+          </p>
+          <h1 className="text-5xl md:text-8xl font-black text-white leading-none tracking-tight mb-6 max-w-4xl">
+            Ruby&apos;s Corporate<br />Event Organizer
+          </h1>
+          <p className="text-white/55 text-base md:text-lg max-w-lg mb-10 leading-relaxed">
+            Strategic events. Professional execution.<br />Global standards.
+          </p>
+          <div className="flex gap-3">
+            <Link
+              to="/services"
+              className="bg-ruby text-white text-sm font-semibold uppercase tracking-widest px-8 py-3.5 hover:bg-ruby-dark transition-colors"
+            >
+              Our Services
+            </Link>
+            <Link
+              to="/contact"
+              className="bg-white/10 backdrop-blur-sm border border-white/30 text-white text-sm font-semibold uppercase tracking-widest px-8 py-3.5 hover:bg-white/20 transition-colors"
+            >
+              Get in Touch
+            </Link>
+          </div>
+        </div>
+
+        {/* Bottom stats strip */}
+        <div className="absolute bottom-0 left-0 right-0 z-10">
+          <div className="grid grid-cols-4 divide-x divide-white/10 bg-black/40 backdrop-blur-md border-t border-white/10">
             {highlights.map((h) => (
-              <div key={h.label}>
-                <div className="text-3xl md:text-4xl font-extrabold text-ruby">{h.stat}</div>
-                <div className="text-sm text-gray mt-1">{h.label}</div>
+              <div key={h.label} className="py-5 text-center">
+                <div className="text-2xl font-extrabold text-white">{h.stat}</div>
+                <div className="text-white/40 text-xs uppercase tracking-wider mt-0.5">{h.label}</div>
               </div>
             ))}
           </div>

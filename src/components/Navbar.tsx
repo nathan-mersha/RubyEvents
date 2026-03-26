@@ -10,39 +10,58 @@ const links = [
   { to: '/contact', label: 'Contact' },
 ]
 
+const navLinks = links.filter((l) => l.to !== '/contact')
+
 export default function Navbar() {
   const [open, setOpen] = useState(false)
   const { pathname } = useLocation()
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <Link to="/" className="flex items-center gap-3">
-            <img src="/branding.png" alt="Ruby's Logo" className="h-10 w-auto" />
-            <span className="text-xl font-bold text-ruby-dark">Ruby's</span>
+    <nav className="bg-white border-b border-gray-100 sticky top-0 z-50">
+      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+        <div className="flex justify-between items-center h-18 py-3">
+
+          {/* Logo */}
+          <Link to="/" className="flex items-center gap-3 shrink-0">
+            <img src="/branding.png" alt="Ruby's Logo" className="h-9 w-auto" />
+            <span className="hidden sm:block text-[10px] font-bold uppercase tracking-[0.25em] text-gray border-l border-gray-200 pl-3">
+              Event Organizer
+            </span>
           </Link>
 
-          {/* Desktop nav */}
-          <div className="hidden md:flex gap-1">
-            {links.map((l) => (
+          {/* Desktop nav — center */}
+          <div className="hidden md:flex items-center gap-0">
+            {navLinks.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
-                className={`px-3 py-2 rounded-md text-sm font-medium transition-colors ${
-                  pathname === l.to
-                    ? 'bg-ruby text-white'
-                    : 'text-dark hover:bg-ruby/10 hover:text-ruby'
+                className={`relative px-4 py-1.5 text-sm font-medium transition-colors group ${
+                  pathname === l.to ? 'text-ruby' : 'text-dark/70 hover:text-ruby'
                 }`}
               >
                 {l.label}
+                <span
+                  className={`absolute bottom-0 left-4 right-4 h-px bg-ruby transition-transform origin-left ${
+                    pathname === l.to ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
               </Link>
             ))}
           </div>
 
+          {/* Desktop CTA */}
+          <div className="hidden md:flex items-center gap-3">
+            <Link
+              to="/contact"
+              className="bg-ruby text-white text-xs font-semibold uppercase tracking-widest px-5 py-2.5 hover:bg-ruby-dark transition-colors"
+            >
+              Get in Touch
+            </Link>
+          </div>
+
           {/* Mobile menu button */}
           <button
-            className="md:hidden p-2 rounded-md text-dark hover:bg-gray-100"
+            className="md:hidden p-2 text-dark hover:text-ruby transition-colors"
             onClick={() => setOpen(!open)}
             aria-label="Toggle menu"
           >
@@ -59,17 +78,17 @@ export default function Navbar() {
 
       {/* Mobile nav */}
       {open && (
-        <div className="md:hidden border-t">
-          <div className="px-2 pt-2 pb-3 space-y-1">
+        <div className="md:hidden border-t border-gray-100 bg-white">
+          <div className="px-6 py-4 flex flex-col gap-1">
             {links.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
                 onClick={() => setOpen(false)}
-                className={`block px-3 py-2 rounded-md text-base font-medium ${
+                className={`px-3 py-2.5 text-sm font-medium border-l-2 transition-colors ${
                   pathname === l.to
-                    ? 'bg-ruby text-white'
-                    : 'text-dark hover:bg-ruby/10'
+                    ? 'border-ruby text-ruby bg-ruby/5'
+                    : 'border-transparent text-dark/70 hover:border-ruby/40 hover:text-ruby'
                 }`}
               >
                 {l.label}

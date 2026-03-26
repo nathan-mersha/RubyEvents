@@ -5,9 +5,9 @@ export default {
     extend: {
       colors: {
         ruby: {
-          DEFAULT: '#C41E3A',
-          dark: '#8B0000',
-          mid: '#9B1629',
+          DEFAULT: '#9B0E24',
+          dark: '#6B0000',
+          mid: '#7D1020',
         },
         dark: '#1A1A1A',
         gray: '#555555',

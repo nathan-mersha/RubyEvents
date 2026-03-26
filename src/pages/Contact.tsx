@@ -122,7 +122,7 @@ export default function Contact() {
                   <div>
                     <h3 className="font-semibold text-dark">Phone</h3>
                     <p className="text-gray text-sm mt-1">+251 912 768118</p>
-                    <p className="text-gray text-sm">+251 938 134344</p>
+                    <p className="text-gray text-sm">+251 913 723239</p>
                   </div>
                 </div>
 
